@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_pos_import_append",
+  "source_file": "SAS Master Case Study 2/Case Study-2.sas",
+  "source_blob_sha": "cfaf3ea5b7180767a2441531dd12e9ceacaa4569",
+  "source_commit": "7f1cbcea99201eba08e9aa0e970cc0712e71c3ef",
+  "notes": "Case Study-2 opening: PROC IMPORT of the seven CSVs, PROC APPEND of POS_Q4 onto POS_Q1, and the DATA POS missing-date filter. Small samples of the CSVs are written by autoexec; /folders/myfolders paths rewritten to relative; the SQL join/question steps are omitted."
+}

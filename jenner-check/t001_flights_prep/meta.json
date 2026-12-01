@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_flights_prep",
+  "source_file": "SAS Case study 1/Case Study-1.sas",
+  "source_blob_sha": "2d9cf1b68cbccd0b27287c28365b48183ef86587",
+  "source_commit": "7f1cbcea99201eba08e9aa0e970cc0712e71c3ef",
+  "notes": "Case Study-1 data-prep opening: flights import, PROC MEANS NMISS, the missing/not-missing PROC FORMAT + PROC FREQ idiom, deleting incomplete flights, and HH:MM time conversion. Sample of flights.csv (35 rows incl. blanks) is written by autoexec; /folders/myfolders paths rewritten to relative; weather/planes imports and later steps that need files not in the repo are omitted."
+}

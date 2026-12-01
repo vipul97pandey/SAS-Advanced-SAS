@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T18:54:29.195915Z",
+  "_captured_run_id": "r_586b0ab704ad4548b391bede9159e29c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "35 rows created in WORK.FLIGHTS from flights.csv.",
+    "NOTE: The data set WORK.FLIGHTS has 32 observations and 12 variables.",
+    "NOTE: The data set WORK.FLIGHTS has 32 observations and 16 variables.",
+    "NOTE: The data set WORK.FLIGHTS has 32 observations and 21 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

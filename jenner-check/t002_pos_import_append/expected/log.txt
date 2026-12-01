@@ -1,0 +1,238 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* small samples of the case-study CSVs, written next to the script for this run */
+3          filename f0 "POS_Q1.csv";
+NOTE: Fileref F0 assigned to POS_Q1.csv.
+4          data _null_;
+5           file f0;
+6           put 'Date,Configuration,Customer Postcode,Store Postcode,Retail Price,month';
+7           put '1/1/2013 0:01,163,EC4V 5BH,SE1 2BN,455,1';
+8           put '1/1/2013 0:02,320,SW4 0JL,SW12 9HD,545,1';
+9           put '1/1/2013 0:04,23,EC3V 1LR,E2 0RY,515,1';
+10          put '1/1/2013 0:04,169,SW1P 3AU,SE1 2BN,395,1';
+11          put '1/1/2013 0:06,365,EC4V 4EG,SW1V 4QQ,585,1';
+12          put '1/1/2013 0:12,309,W1B 5PX,SW1V 4QQ,555,1';
+13          put '1/1/2013 0:14,75,SE25 4LX,SE8 3JD,465,1';
+14          put '1/1/2013 0:17,346,N7 6AR,E2 0RY,450,1';
+15         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f0 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/POS_Q1.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         filename f1 "POS_Q2.csv";
+NOTE: Fileref F1 assigned to POS_Q2.csv.
+17         data _null_;
+18          file f1;
+19          put 'Date,Configuration,Customer Postcode,Store Postcode,Retail Price,month';
+20          put '4/1/2013 0:00,216,KT2 7PX,W4 3PH,505,4';
+21          put '4/1/2013 0:05,317,EC3N 2AE,SW1P 3AU,520,4';
+22          put '4/1/2013 0:32,176,W1T 1HH,NW5 2QH,450,4';
+23          put '4/1/2013 0:43,176,SE3 0QJ,SE8 3JD,450,4';
+24          put '4/1/2013 0:47,61,W1W 6DL,SW1V 4QQ,430,4';
+25          put '4/1/2013 0:48,163,NW1 4BX,SW1P 3AU,440,4';
+26          put '4/1/2013 0:56,302,E14 0BB,SE1 2BN,445,4';
+27          put '4/1/2013 0:58,21,SE1 8SW,SW1V 4QQ,440,4';
+28         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f1 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/POS_Q2.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+29         filename f2 "POS_Q3.csv";
+NOTE: Fileref F2 assigned to POS_Q3.csv.
+30         data _null_;
+31          file f2;
+32          put 'Date,Configuration,Customer Postcode,Store Postcode,Retail Price,month';
+33          put '7/1/2013 0:00,23,E4 9PB,E7 8NW,485,7';
+34          put '7/1/2013 0:06,55,WC2A 2HF,SW1V 4QQ,480,7';
+35          put '7/1/2013 0:10,222,W1K 6JG,W10 6HQ,395,7';
+36          put '7/1/2013 0:11,595,EC3M 7HR,SE1 2BN,555,7';
+37          put '7/1/2013 0:13,8,W1H 5HT,SW1V 4QQ,410,7';
+38          put '7/1/2013 0:13,323,SE1 2PF,SE1 2BN,560,7';
+39          put '7/1/2013 0:13,628,KT2 5EB,KT2 5AU,530,7';
+40          put '7/1/2013 0:14,465,SW1H 9LA,SE1 2BN,520,7';
+41         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f2 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/POS_Q3.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         filename f3 "POS_Q4.csv";
+NOTE: Fileref F3 assigned to POS_Q4.csv.
+43         data _null_;
+44          file f3;
+45          put 'Date,Configuration,Customer Postcode,Store Postcode,Retail Price,month';
+46          put '10/1/2013 0:02,579,EC1V 2QH,SW1P 3AU,510,10';
+47          put '10/1/2013 0:05,523,E3 4QS,E2 0RY,550,10';
+48          put '10/1/2013 0:07,574,EC1M 5NA,NW5 2QH,660,10';
+49          put '10/1/2013 0:08,62,N7 6PN,N17 6QA,320,10';
+50          put '10/1/2013 0:11,295,EC1N 8QS,SW1P 3AU,545,10';
+51          put '10/1/2013 0:11,100,SE1 1NA,SE1 2BN,510,10';
+52          put '10/1/2013 0:11,475,EC1V 9NU,SW1P 3AU,520,10';
+53          put '10/1/2013 0:12,380,SW1Y 6HD,SE1 2BN,500,10';
+54         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f3 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/POS_Q4.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55         filename f4 "Laptops.csv";
+NOTE: Fileref F4 assigned to Laptops.csv.
+56         data _null_;
+57          file f4;
+58          put 'Configuration,Screen Size (Inches),Battery Life (Hours),RAM (GB),Processor Speeds (GHz),Integrated Wireless?,HD Size (GB),Bundled Applications?';
+59          put '1,15,4,1,1.5,Yes,40,Yes';
+60          put '2,15,4,1,1.5,Yes,40,No';
+61          put '3,15,4,1,1.5,Yes,80,Yes';
+62          put '4,15,4,1,1.5,Yes,80,No';
+63          put '5,15,4,1,1.5,Yes,120,Yes';
+64          put '6,15,4,1,1.5,Yes,120,No';
+65          put '7,15,4,1,1.5,Yes,300,Yes';
+66          put '8,15,4,1,1.5,Yes,300,No';
+67         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f4 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/Laptops.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+68         filename f5 "London_postal_codes.csv";
+NOTE: Fileref F5 assigned to London_postal_codes.csv.
+69         data _null_;
+70          file f5;
+71          put 'Postcode,OS X,OS Y';
+72          put 'BR3 1AG,537275,169398';
+73          put 'BR3 3LA,537350,169306';
+74          put 'BR3 4DF,536086,168458';
+75          put 'CR0 1NA,532306,165280';
+76          put 'CR0 1NF,532365,165028';
+77          put 'CR0 1QD,532342,165377';
+78          put 'CR0 1RG,532240,165452';
+79          put 'CR0 2BW,532781,166444';
+80         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f5 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/London_postal_codes.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81         filename f6 "Store_Locations.csv";
+NOTE: Fileref F6 assigned to Store_Locations.csv.
+82         data _null_;
+83          file f6;
+84          put 'Postcode,OS X,OS Y,Lat,Long';
+85          put 'CR7 8LE,532714,168302,51.398236,-0.093658';
+86          put 'E2 0RY,535652,182961,51.529272,-0.045831';
+87          put 'E7 8NW,541428,184515,51.54182,0.038004';
+88          put 'KT2 5AU,517917,170243,51.418947,-0.30561';
+89          put 'N17 6QA,533788,189994,51.593024,-0.069979';
+90          put 'N3 1DH,525109,190628,51.600873,-0.194738';
+91          put 'NW5 2QH,529248,185213,51.551011,-0.137272';
+92          put 'SE1 2BN,534057,179682,51.500186,-0.070057';
+93          put 'SE8 3JD,537175,177885,51.483291,-0.025862';
+94          put 'SW12 9HD,528739,173080,51.442091,-0.149031';
+95          put 'SW18 1NN,525155,175180,51.461766,-0.199829';
+96          put 'SW1P 3AU,529902,179641,51.455029,-0.231602';
+97          put 'SW1V 4QQ,528924,178440,51.490218,-0.144418';
+98          put 'W10 6HQ,524190,181567,51.519379,-0.211468';
+99          put 'W4 3PH,519585,177640,51.485079,-0.279136';
+100        run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref f6 (/tmp/work/r_0095cb4e90fa4ae1bf5a08aa24afd68d/Store_Locations.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        LIBNAME CS '.';
+NOTE: Library CS assigned path=..
+103
+104        /*Importing the files*/
+105
+106        PROC IMPORT DATAFILE='POS_Q1.csv' out=POS_Q1 dbms=csv replace;
+107        guessingrows=5000;
+108        run;
+NOTE: PROC IMPORT datafile=POS_Q1.csv out=WORK.POS_Q1
+
+8 rows created in WORK.POS_Q1 from POS_Q1.csv.
+NOTE: WORK.POS_Q1 data set was successfully created.
+109        PROC IMPORT DATAFILE='POS_Q2.csv' out=POS_Q2 dbms=csv replace;
+110        guessingrows=5000;
+111        run;
+NOTE: PROC IMPORT datafile=POS_Q2.csv out=WORK.POS_Q2
+
+8 rows created in WORK.POS_Q2 from POS_Q2.csv.
+NOTE: WORK.POS_Q2 data set was successfully created.
+112        PROC IMPORT DATAFILE='POS_Q3.csv' out=POS_Q3 dbms=csv replace;
+113        guessingrows=5000;
+114        run;
+NOTE: PROC IMPORT datafile=POS_Q3.csv out=WORK.POS_Q3
+
+8 rows created in WORK.POS_Q3 from POS_Q3.csv.
+NOTE: WORK.POS_Q3 data set was successfully created.
+115        PROC IMPORT DATAFILE='POS_Q4.csv' out=POS_Q4 dbms=csv replace;
+116        guessingrows=5000;
+117        run;
+NOTE: PROC IMPORT datafile=POS_Q4.csv out=WORK.POS_Q4
+
+8 rows created in WORK.POS_Q4 from POS_Q4.csv.
+NOTE: WORK.POS_Q4 data set was successfully created.
+118        PROC IMPORT DATAFILE='Laptops.csv' out=Laptops dbms=csv replace;
+119        guessingrows=5000;
+120        run;
+NOTE: PROC IMPORT datafile=Laptops.csv out=WORK.LAPTOPS
+
+8 rows created in WORK.LAPTOPS from Laptops.csv.
+NOTE: WORK.LAPTOPS data set was successfully created.
+121        PROC IMPORT DATAFILE='London_postal_codes.csv' out=London_postal_codes dbms=csv replace;
+122        guessingrows=5000;
+123        run;
+NOTE: PROC IMPORT datafile=London_postal_codes.csv out=WORK.LONDON_POSTAL_CODES
+
+8 rows created in WORK.LONDON_POSTAL_CODES from London_postal_codes.csv.
+NOTE: WORK.LONDON_POSTAL_CODES data set was successfully created.
+124        PROC IMPORT DATAFILE='Store_Locations.csv' out=Store_Locations dbms=csv replace;
+125        guessingrows=5000;
+126        run;
+NOTE: PROC IMPORT datafile=Store_Locations.csv out=WORK.STORE_LOCATIONS
+
+15 rows created in WORK.STORE_LOCATIONS from Store_Locations.csv.
+NOTE: WORK.STORE_LOCATIONS data set was successfully created.
+127
+128        /*Appending the datasets together for all quarters*/
+129        PROC APPEND BASE=POS_Q1 DATA=POS_Q4 ;
+130        RUN;
+NOTE: PROC APPEND base=WORK.POS_Q1 data=WORK.POS_Q4
+
+NOTE: Appending WORK.POS_Q4 to WORK.POS_Q1.
+NOTE: There were 8 observations read from the data set WORK.POS_Q4.
+NOTE: 8 observations added.
+NOTE: The data set WORK.POS_Q1 has 16 observations and 6 variables.
+131
+132        /*Deleting observations where the date variable is missing*/
+133        DATA POS;
+134        SET POS_Q1;
+135        IF date="." then delete;
+136        run;
+NOTE: DATA WORK.POS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      135:9
+
+NOTE: There were 16 observations read from the data set WORK.POS_Q1.
+NOTE: The data set WORK.POS has 16 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

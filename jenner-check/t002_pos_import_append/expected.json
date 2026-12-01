@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T18:54:29.200580Z",
+  "_captured_run_id": "r_0095cb4e90fa4ae1bf5a08aa24afd68d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "8 rows created in WORK.POS_Q1 from POS_Q1.csv.",
+    "8 rows created in WORK.POS_Q2 from POS_Q2.csv.",
+    "8 rows created in WORK.POS_Q3 from POS_Q3.csv.",
+    "8 rows created in WORK.POS_Q4 from POS_Q4.csv."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
