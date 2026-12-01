@@ -1,0 +1,70 @@
+                                                   The Jenner System               18:54 Tuesday, December 1, 2026     1
+
+                                                  The MEANS Procedure
+
+                                             Variable          N Miss     N
+                                             ------------------------------
+                                             date                   0    35
+                                             sched_dep_time         0    35
+                                             dep_time               2    33
+                                             sched_arr_time         0    35
+                                             arr_time               3    32
+                                             flight                 0    35
+                                             distance               0    35
+                                             air_time               3    32
+                                             ------------------------------
+
+                                                   The Jenner System               18:54 Tuesday, December 1, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                carrier        Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                tailnum        Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                origin         Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                dest           Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                date           Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                              sched_dep_time    Frequency
+                                              ---------------------------
+                                              Not Missing             35
+
+                                                dep_time       Frequency
+                                                ------------------------
+                                                Missing               2
+                                                Not Missing          33
+
+                                              sched_arr_time    Frequency
+                                              ---------------------------
+                                              Not Missing             35
+
+                                                arr_time       Frequency
+                                                ------------------------
+                                                Missing               3
+                                                Not Missing          32
+
+                                                flight         Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                distance       Frequency
+                                                ------------------------
+                                                Not Missing          35
+
+                                                air_time       Frequency
+                                                ------------------------
+                                                Missing               3
+                                                Not Missing          32

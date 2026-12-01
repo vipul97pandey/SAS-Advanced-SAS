@@ -1,0 +1,158 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          filename sample "flights.csv"; /* small sample of flights.csv written for this run */
+NOTE: Fileref SAMPLE assigned to flights.csv.
+3          data _null_;
+4           file sample;
+5           put 'date,sched_dep_time,dep_time,sched_arr_time,arr_time,carrier,flight,tailnum,origin,dest,distance,air_time';
+6           put '1/1/2013,515,517,819,830,UA,1545,N14228,EWR,IAH,1400,227';
+7           put '1/1/2013,529,533,830,850,UA,1714,N24211,LGA,IAH,1416,227';
+8           put '1/1/2013,540,542,850,923,AA,1141,N619AA,JFK,MIA,1089,160';
+9           put '1/1/2013,545,544,1022,1004,B6,725,N804JB,JFK,BQN,1576,183';
+10          put '1/1/2013,600,554,837,812,DL,461,N668DN,LGA,ATL,762,116';
+11          put '1/1/2013,558,554,728,740,UA,1696,N39463,EWR,ORD,719,150';
+12          put '1/1/2013,600,555,854,913,B6,507,N516JB,EWR,FLL,1065,158';
+13          put '1/1/2013,600,557,723,709,EV,5708,N829AS,LGA,IAD,229,53';
+14          put '1/1/2013,600,557,846,838,B6,79,N593JB,JFK,MCO,944,140';
+15          put '1/1/2013,600,558,745,753,AA,301,N3ALAA,LGA,ORD,733,138';
+16          put '1/1/2013,600,558,851,849,B6,49,N793JB,JFK,PBI,1028,149';
+17          put '1/1/2013,600,558,856,853,B6,71,N657JB,JFK,TPA,1005,158';
+18          put '1/1/2013,600,558,917,924,UA,194,N29129,JFK,LAX,2475,345';
+19          put '1/1/2013,600,558,937,923,UA,1124,N53441,EWR,SFO,2565,361';
+20          put '1/1/2013,600,559,910,941,AA,707,N3DUAA,LGA,DFW,1389,257';
+21          put '1/1/2013,559,559,706,702,B6,1806,N708JB,JFK,BOS,187,44';
+22          put '1/1/2013,600,559,902,854,UA,1187,N76515,EWR,LAS,2227,337';
+23          put '1/1/2013,600,600,858,851,B6,371,N595JB,LGA,FLL,1076,152';
+24          put '1/1/2013,600,600,825,837,MQ,4650,N542MQ,LGA,ATL,762,134';
+25          put '1/1/2013,600,601,850,844,B6,343,N644JB,EWR,PBI,1023,147';
+26          put '1/1/2013,610,602,820,812,DL,1919,N971DL,LGA,MSP,1020,170';
+27          put '1/1/2013,605,602,805,821,MQ,4401,N730MQ,LGA,DTW,502,105';
+28          put '1/1/2013,610,606,910,858,AA,1895,N633AA,EWR,MIA,1085,152';
+29          put '1/1/2013,610,606,845,837,DL,1743,N3739P,JFK,ATL,760,128';
+30          put '1/1/2013,607,607,915,858,UA,1077,N53442,EWR,MIA,1085,157';
+31          put '1/1/2013,600,608,735,807,MQ,3768,N9EAMQ,EWR,ORD,719,139';
+32          put '1/1/2013,600,611,931,945,UA,303,N532UA,JFK,SFO,2586,366';
+33          put '1/1/2013,610,613,921,925,B6,135,N635JB,JFK,RSW,1074,175';
+34          put '1/1/2013,615,615,1100,1039,B6,709,N794JB,JFK,SJU,1598,182';
+35          put '1/1/2013,615,615,842,833,DL,575,N326NB,EWR,ATL,746,120';
+36          put '1/1/2013,630,622,1014,1017,US,245,N807AW,EWR,PHX,2133,342';
+37          put '1/1/2013,610,623,915,920,AA,1837,N3EMAA,LGA,MIA,1096,153';
+38          put '1/1/2013,1930,2016,2220,,EV,4204,N14168,EWR,OKC,1325,';
+39          put '1/1/2013,1630,,1815,,EV,4308,N18120,EWR,RDU,416,';
+40          put '1/1/2013,1935,,2240,,AA,791,N3EHAA,LGA,DFW,1389,';
+41         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref sample (/tmp/work/r_586b0ab704ad4548b391bede9159e29c/flights.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42
+43         libname cs '.';
+NOTE: Library CS assigned path=..
+44
+45         proc import datafile='flights.csv' out=flights dbms=csv replace;
+46         guessingrows=10000;
+47         run;
+NOTE: PROC IMPORT datafile=flights.csv out=WORK.FLIGHTS
+
+35 rows created in WORK.FLIGHTS from flights.csv.
+NOTE: WORK.FLIGHTS data set was successfully created.
+48
+49         /*Preparing the data*/
+50         proc means data=FLIGHTS nmiss n;/*Number of missing values in numeric variable*/
+51         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+52
+53         /*Calculating Missing Value in Each Variable*/
+54         proc format;
+55         value $missfmt ' '='Missing' other='Not Missing';
+56         value  missfmt  . ='Missing' other='Not Missing';
+57         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT $missfmt defined (2 ranges).
+NOTE: FORMAT missfmt defined (2 ranges).
+58
+59         /*Apply format for the duration of this PROC */
+60         proc freq data=flights;
+61         format _CHAR_ $missfmt.;
+62         tables _CHAR_ / missing missprint nocum nopercent;
+63         format _NUMERIC_ missfmt.;
+64         tables _NUMERIC_ / missing missprint nocum nopercent;
+65         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+66
+67         /*Deleting the observations consisting of missing values in 3 variables*/
+68         data flights;
+69         set flights;
+70         if tailnum=" " then delete;
+71         if arr_time="." then delete;
+72         if dep_time="." then delete;
+73         run;
+NOTE: DATA WORK.FLIGHTS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      71:13   72:13
+
+NOTE: There were 35 observations read from the data set WORK.FLIGHTS.
+NOTE: The data set WORK.FLIGHTS has 32 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74
+75         run;
+76
+77         /*Changing the time variables*/
+78         data flights;
+79         set flights;
+80         finaldep_time=compbl((substr((put(dep_time,z4.)),1,2))||":"||(substr((put(dep_time,z4.)),3,2)));
+81         finalsched_dep_time=compbl((substr((put(sched_dep_time,z4.)),1,2))||":"||(substr((put(sched_dep_time,z4.)),3,2)));
+82         finalarr_time=compbl((substr((put(arr_time,z4.)),1,2))||":"||(substr((put(arr_time,z4.)),3,2)));
+83         finalsched_arr_time=compbl((substr((put(sched_arr_time,z4.)),1,2))||":"||(substr((put(sched_arr_time,z4.)),3,2)));
+84         run;
+NOTE: DATA WORK.FLIGHTS
+
+
+NOTE: There were 32 observations read from the data set WORK.FLIGHTS.
+NOTE: The data set WORK.FLIGHTS has 32 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+85
+86         data flights;
+87         set flights;
+88         finaldep_time1=input(finaldep_time,time5.);
+89         finalsched_dep_time1=input(finalsched_dep_time,time5.);
+90         finalarr_time1=input(finalarr_time,time5.);
+91         finalsched_arr_time1=input(finalsched_arr_time,time5.);
+92         flight1=put(flight,best12.);
+93         format finaldep_time1 timeAMPM8. finalsched_dep_time1 timeAMPM8. finalarr_time1 timeAMPM8. finalsched_arr_time1 timeAMPM8.;
+94         run;
+NOTE: DATA WORK.FLIGHTS
+
+
+NOTE: There were 32 observations read from the data set WORK.FLIGHTS.
+NOTE: The data set WORK.FLIGHTS has 32 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+95
+96         data flights;
+97         set flights;
+98         drop finalsched_dep_time finaldep_time finalarr_time finalsched_arr_time dep_time arr_time sched_dep_time sched_arr_time flight;
+99         rename finaldep_time1=dep_time finalsched_dep_time1=sched_dep_time finalarr_time1=arr_time finalsched_arr_time1=sched_arr_time flight1=flight;
+100        run;
+NOTE: DATA WORK.FLIGHTS
+
+
+NOTE: There were 32 observations read from the data set WORK.FLIGHTS.
+NOTE: The data set WORK.FLIGHTS has 32 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102
